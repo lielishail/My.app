@@ -1,0 +1,9 @@
+{
+  "name": "dailys-becomes-better",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DAILY'S BECOMES BETTER - Personal daily tracker by Elisha Li",
+  "scripts": {
+    "build": "echo 'Static HTML app - no build step required'"
+  }
+}
