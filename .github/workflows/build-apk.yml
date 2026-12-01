@@ -1,20 +1,18 @@
 name: Build APK
 
 on:
-  workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -23,57 +21,29 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 17
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Capacitor
-        run: npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+      - name: Install deps
+        run: npm install
 
-      - name: Cap init + add Android + sync
+      - name: Sync Capacitor
         run: |
-          npx cap init "DAILY'S BECOMES BETTER" "com.elisha.dailybetter" --web-dir=www
-          cat > capacitor.config.json << 'CONFIG'
-{
-  "appId": "com.elisha.dailybetter",
-  "appName": "DAILY'S BECOMES BETTER",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  },
-  "android": {
-    "allowMixedContent": true,
-    "backgroundColor": "#6657df"
-  },
-  "plugins": {
-    "SplashScreen": {
-      "launchShowDuration": 1800,
-      "launchAutoHide": true,
-      "backgroundColor": "#6657df",
-      "showSpinner": false,
-      "splashFullScreen": true,
-      "splashImmersive": true
-    },
-    "StatusBar": {
-      "style": "DARK",
-      "backgroundColor": "#6657df"
-    }
-  }
-}
-CONFIG
-          npx cap add android
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
 
       - name: Build Debug APK
-        working-directory: android
         run: |
+          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: DailyBetter-APK
-          path: android/app/build/outputs/apk/debug/*.apk
-          retention-days: 30
+          name: DailyGrace-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
