@@ -26,8 +26,12 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install deps
-        run: npm install
+      - name: Install Capacitor
+        run: |
+          if [ ! -f package.json ]; then
+            npm init -y
+          fi
+          npm install @capacitor/core @capacitor/cli @capacitor/android
 
       - name: Sync Capacitor
         run: |
