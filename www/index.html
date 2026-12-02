@@ -8,7 +8,6 @@
 
 <style>
 *{box-sizing:border-box}:root{--p:#6657df;--bg:#edf7ff;--card:#fff;--text:#252735;--muted:#777b89;--line:#e4e6ee;--soft:#f7f5ff}body{margin:0;padding:14px 14px 70px;font-family:system-ui,"Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}.hero{height:210px;margin:-14px -14px 16px;border-radius:0 0 28px 28px;background:linear-gradient(145deg,#8c82ec,#5146a7);display:flex;align-items:end;padding:28px 24px;color:#fff}.hero h1{margin:3px 0;font-size:27px}.hero p{margin:6px 0;font-size:13px}.count{display:inline-block;padding:7px 10px;border:1px solid #ffffff55;background:#ffffff25;border-radius:99px}.mask{position:fixed;inset:0;background:#0006;z-index:59;opacity:0;visibility:hidden;transition:.25s}.mask.show{opacity:1;visibility:visible}.drawer{position:fixed;left:-290px;top:0;bottom:0;width:278px;z-index:60;background:#fff;padding:82px 17px 24px;box-shadow:5px 0 30px #0003;transition:left .28s;overflow:auto}.drawer.open{left:0}.drawer h3{color:var(--p);margin:0}.drawer-back{width:38px!important;height:38px;border:1px solid rgba(255,255,255,.65)!important;border-radius:12px!important;padding:0!important;text-align:center!important;font-size:27px!important;background:rgba(255,255,255,.28)!important}.drawer button{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:14px;text-align:left;font-weight:700}.tabs{display:flex;gap:8px;overflow:auto}.tab,.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.tab{background:#fff;border:1px solid var(--line);white-space:nowrap}.tab.on,.btn{background:var(--p);color:#fff}.btn.out{background:#fff;color:var(--p);border:1.5px solid var(--p)}.btn.danger{background:#fff;color:#c0392b;border:1px solid #e8b5ae}.page{display:none}.page.on{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 7px 26px #2527350d}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h2{font-size:18px;margin:0 0 12px}.field{width:100%;padding:11px;border:2px solid var(--line);border-radius:11px;background:#fff}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.moods{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.mood{border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 3px}.mood b{display:block;font-size:23px}.mood.on{border-color:var(--p);background:#f2efff}.task{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0;background:#fafaff}.task.done{opacity:.55}.task-main{flex:1}.check{width:28px;height:28px;border:2px solid var(--line);border-radius:50%;background:#fff;flex-shrink:0}.task.done .check{background:var(--p);color:#fff}.sub{display:flex;align-items:center;gap:7px;margin-top:8px}.subbar{height:8px;flex:1;border-radius:99px;background:#e8e8ef;overflow:hidden}.subbar i{display:block;height:100%;background:var(--p)}.step{width:30px;height:30px;border:1px solid var(--p);border-radius:8px;background:#fff;color:var(--p);flex-shrink:0}.fav-star{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0;border:0;border-radius:0;background:transparent;color:#9a91d9;font-size:28px;line-height:1;cursor:pointer;box-shadow:none}.fav-star:hover{color:#d99b00;transform:scale(1.08)}.fav-star.active{background:transparent;border:0;color:#d99b00;box-shadow:none}.fav-group{margin-top:16px}.fav.event{position:relative;padding-right:52px}.fav.event>.fav-star{position:absolute;right:12px;top:10px}.fav.event>.actions{display:contents}.fav-group h3{margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:16px}.fav-count{font-size:12px;color:var(--muted);font-weight:400}.word{font-size:34px;font-weight:800;margin:4px 0}.meta,.empty{font-size:12px;color:var(--muted);margin-top:7px}.empty{text-align:center;padding:15px}.event{border:1px solid var(--line);border-left:5px solid var(--p);border-radius:12px;padding:12px;margin:9px 0;background:#fafaff}.event.past{opacity:.68}.event.done{opacity:.52;text-decoration:line-through}.event-title{font-size:16px;font-weight:800}.event-time{font-size:13px;color:var(--p);font-weight:700;margin:4px 0}.event-body{white-space:pre-wrap;line-height:1.5}.badge{display:inline-block;padding:3px 7px;border-radius:99px;background:#ece9ff;color:var(--p);font-size:11px;margin-right:5px}.calendar-head{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;color:var(--muted);font-size:12px}
-/* 行事曆日期置中樣式 */
 .day{min-height:62px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0;text-align:center;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.2;cursor:pointer}
 .day.today{box-shadow:inset 0 0 0 2px var(--p)}
 .day.has{background:#f4f1ff}
@@ -49,7 +48,6 @@ html{min-height:100%;background:#79c9e8}body{position:relative;min-height:100vh;
 </style>
 
 <style id="title-background-fix-v1">
-/* 移除寫死的 hero 顏色，交由 auto-contrast 控制 */
 .drawer h3{color:#172333!important;text-shadow:none!important}
 </style>
 
@@ -58,22 +56,7 @@ html{min-height:100%;background:#79c9e8}body{position:relative;min-height:100vh;
 </style>
 
 <style id="bg-layer-v1">
-/* 強化背景固定，解決手機端滾動時背景跟著跑的 Bug */
-#bgLayer{
-  position:fixed;
-  top:0; left:0; right:0; bottom:0;
-  width:100vw;
-  height:100vh;
-  z-index:-2;
-  pointer-events:none;
-  background-size:cover;
-  background-position:center center;
-  background-repeat:no-repeat;
-  opacity:0;
-  transition:opacity .35s ease;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-}
+#bgLayer{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;z-index:-2;pointer-events:none;background-size:cover;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity .35s ease;transform:translateZ(0);-webkit-transform:translateZ(0)}
 #bgLayer.on{opacity:1}
 body.has-custom-bg{background:transparent!important;background-image:none!important}
 body.has-custom-bg:before,body.has-custom-bg:after{display:none!important}
@@ -82,7 +65,6 @@ body.has-custom-bg.theme-dark .card{background:rgba(20,36,49,.42)!important}
 </style>
 
 <style id="auto-contrast-final">
-/* 讓 Hero 區域的文字能自動適應深淺背景 */
 .theme-dark .hero, .theme-dark .hero h1, .theme-dark .hero small, .theme-dark .hero #now, .theme-dark .hero #left { color: #fff !important; text-shadow: 0 2px 10px rgba(0,0,0,.25) !important; }
 .theme-light .hero, .theme-light .hero h1, .theme-light .hero small, .theme-light .hero #now, .theme-light .hero #left { color: #172333 !important; text-shadow: none !important; }
 
@@ -96,58 +78,31 @@ body.theme-dark{--text:#f4f9fc!important;--muted:rgba(235,246,251,.78)!important
 .undo-toast button:hover{background:rgba(255,255,255,.1)}
 .undo-toast button svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
-/* 全站圖標按鈕 (無文字) */
-.icon-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: 1.5px solid rgba(255,255,255,.72);
-  border-radius: 10px;
-  background: rgba(255,255,255,.25);
-  color: #294c61;
-  cursor: pointer;
-  transition: all .2s;
-  flex-shrink: 0;
-  box-shadow: none;
-}
-.icon-btn svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.icon-btn:hover {
-  background: rgba(255,255,255,.45);
-}
-.icon-btn.danger {
-  color: #c0392b;
-}
-.icon-btn.danger.confirm {
-  background: #c0392b !important;
-  color: #fff !important;
-  border-color: #c0392b !important;
-}
-body.theme-dark .icon-btn {
-  color: #f4f9fc;
-  background: rgba(20,36,49,.42);
-  border-color: rgba(255,255,255,.52);
-}
-body.theme-dark .icon-btn.danger {
-  color: #ff7b69;
-}
+.icon-btn {display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:1.5px solid rgba(255,255,255,.72);border-radius:10px;background:rgba(255,255,255,.25);color:#294c61;cursor:pointer;transition:all .2s;flex-shrink:0;box-shadow:none}
+.icon-btn svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn:hover {background:rgba(255,255,255,.45)}
+.icon-btn.danger {color:#c0392b}
+.icon-btn.danger.confirm {background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}
+body.theme-dark .icon-btn {color:#f4f9fc;background:rgba(20,36,49,.42);border-color:rgba(255,255,255,.52)}
+body.theme-dark .icon-btn.danger {color:#ff7b69}
 
-/* 情緒統計橫條圖 */
 .mood-stat-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .mood-stat-label { width: 65px; font-size: 13px; text-align: right; flex-shrink: 0; color: var(--text); }
 .mood-stat-bar-bg { flex: 1; height: 14px; background: rgba(0,0,0,.08); border-radius: 99px; overflow: hidden; }
 .theme-dark .mood-stat-bar-bg { background: rgba(255,255,255,.15); }
 .mood-stat-bar-fill { height: 100%; background: linear-gradient(90deg, #ff9b4b, #ffd35d); border-radius: 99px; transition: width .4s ease; }
 .mood-stat-value { width: 45px; font-size: 12px; text-align: left; flex-shrink: 0; color: var(--muted); font-weight: 700; }
+
+/* App 內彈窗（瀏覽器 Fallback） */
+.app-notify-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.app-notify-overlay.show { display: flex; }
+.app-notify-card { background: var(--card); border-radius: 24px; padding: 24px; width: 100%; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); text-align: center; animation: popIn .3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1.5px solid var(--glass-border); }
+@keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.app-notify-icon { font-size: 48px; margin-bottom: 12px; }
+.app-notify-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+.app-notify-content { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; max-height: 250px; overflow-y: auto; text-align: left; padding: 10px; background: rgba(0,0,0,0.03); border-radius: 12px;}
+.theme-dark .app-notify-content { background: rgba(255,255,255,0.05); }
+.app-notify-close { background: linear-gradient(135deg,#6657df,#8074e8); color: #fff; border: 0; border-radius: 12px; padding: 12px 24px; font-weight: 700; width: 100%; cursor: pointer; font-size: 16px;}
 </style>
 </head>
 
@@ -258,7 +213,6 @@ body.theme-dark .icon-btn.danger {
     </section>
   </div>
 
-  <!-- 全新情緒記錄專頁 -->
   <div class="page" id="moodPage">
     <section class="card">
       <h2>📊 情緒記錄與統計</h2>
@@ -376,82 +330,102 @@ body.theme-dark .icon-btn.danger {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h11l3 3V20.5H5z"></path><path d="M8 3.5v6h8v-6"></path><path d="M8 20.5v-7h8v7"></path></svg>
       </button>
 
-      <div class="setting">
-        <h2> 首頁版塊管理</h2>
-        <div class="meta">可顯示或隱藏原有版塊，也可新增自己的文字版塊。設定會儲存在此瀏覽器。</div>
-        <div id="builtInBlockManager"></div>
-        <h3 style="margin:16px 0 8px">新增自訂版塊</h3>
-        <div class="grid2">
-          <label>Emoji<input id="customBlockEmoji" class="field" maxlength="4" value="📝"></label>
-          <label>版塊名稱<input id="customBlockTitle" class="field" maxlength="50" placeholder="例如：今日目標"></label>
+      <details class="settings-section" open>
+        <summary>🧩 首頁版塊管理</summary>
+        <div class="setting-body">
+          <div class="meta">可顯示或隱藏原有版塊，也可新增自己的文字版塊。設定會儲存在此瀏覽器。</div>
+          <div id="builtInBlockManager"></div>
+          <h3 style="margin:16px 0 8px">新增自訂版塊</h3>
+          <div class="grid2">
+            <label>Emoji<input id="customBlockEmoji" class="field" maxlength="4" value="📝"></label>
+            <label>版塊名稱<input id="customBlockTitle" class="field" maxlength="50" placeholder="例如：今日目標"></label>
+          </div>
+          <label style="display:block;margin-top:10px">內容<textarea id="customBlockContent" class="field" maxlength="1000" placeholder="輸入版塊內容"></textarea></label>
+          <button id="addCustomBlock" class="icon-btn" style="width:100%;margin-top:10px" title="新增版塊" aria-label="新增版塊">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div id="customBlockManager"></div>
+          <button id="resetBlocks" class="btn out" style="width:100%;margin-top:12px">恢復預設版塊</button>
         </div>
-        <label style="display:block;margin-top:10px">內容<textarea id="customBlockContent" class="field" maxlength="1000" placeholder="輸入版塊內容"></textarea></label>
-        <button id="addCustomBlock" class="icon-btn" style="width:100%;margin-top:10px" title="新增版塊" aria-label="新增版塊">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        <div id="customBlockManager"></div>
-        <button id="resetBlocks" class="btn out" style="width:100%;margin-top:12px">恢復預設版塊</button>
-      </div>
+      </details>
 
-      <div class="setting">
-        <b>介面語言</b>
-        <select id="language" class="field">
-          <option value="zh-HK">繁體中文（香港）</option>
-          <option value="en-US">English (US)</option>
-          <option value="en-GB">English (UK)</option>
-          <option value="ja-JP">日本語</option>
-          <option value="ko-KR">한국어</option>
-        </select>
-        <button id="saveLanguage" class="btn" style="width:100%;margin-top:8px">儲存語言</button>
-      </div>
-
-      <div class="setting">
-        <b>背景</b>
-        <div class="actions">
-          <input id="bgColor" type="color" value="#79c9e8">
-          <button id="applyBg" class="btn">儲存背景顏色</button>
-          <button id="pickBg" class="btn out">選擇背景圖片</button>
-          <button id="clearBg" class="btn out">移除背景圖片</button>
-          <button id="resetBg" class="btn out">恢復玻璃背景</button>
-          <input id="bgFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-          <div id="bgStatus" class="sync" style="width:100%">目前使用玻璃態預設背景</div>
-          <div id="contrastStatus" class="contrast-status"></div>
+      <details class="settings-section">
+        <summary>🌐 介面語言</summary>
+        <div class="setting-body">
+          <select id="language" class="field">
+            <option value="zh-HK">繁體中文（香港）</option>
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="ja-JP">日本語</option>
+            <option value="ko-KR">한국어</option>
+          </select>
+          <button id="saveLanguage" class="btn" style="width:100%;margin-top:8px">儲存語言</button>
         </div>
-      </div>
+      </details>
 
-      <div class="setting">
-        <b>GitHub 中英文金句同步</b>
-        <div id="verseSyncStatus" class="sync">尚未同步</div>
-        <button id="syncVerses" class="btn out" style="width:100%;margin-top:8px">立即同步金句</button>
-      </div>
-
-      <h2 style="margin-top:15px">通知設定</h2>
-      <div class="setting">
-        <label>全日事項通知時間<input id="allDayTime" class="field" type="time" value="09:00"></label>
-        <div class="meta">全日事項會在當日此時間通知。</div>
-      </div>
-
-      <div class="setting">
-        <h2>GitHub ECDICT 英文生字同步</h2>
-        <div class="meta">每日從 GitHub ECDICT 精簡詞庫挑選一個詞條；若無法連線，自動使用內建每日生字（每日不同）。</div>
-        <div id="wordSyncStatus" class="sync">尚未同步英文生字</div>
-        <button id="syncWord" class="btn out" style="width:100%;margin-top:8px">立即同步英文生字</button>
-      </div>
-
-      <div class="setting">
-        <button id="allowNotify" class="btn out">允許系統通知</button>
-        <button id="testNotify" class="btn out">測試通知</button>
-        <div id="notifyStatus" class="sync"></div>
-      </div>
-
-      <div class="setting">
-        <h2>JSON 備份</h2>
-        <textarea id="json" class="field"></textarea>
-        <div class="actions">
-          <button id="exportJson" class="btn">產生備份</button>
-          <button id="importJson" class="btn out">匯入還原</button>
+      <details class="settings-section">
+        <summary>🖼️ 背景</summary>
+        <div class="setting-body">
+          <div class="actions">
+            <input id="bgColor" type="color" value="#79c9e8">
+            <button id="applyBg" class="btn">儲存背景顏色</button>
+            <button id="pickBg" class="btn out">選擇背景圖片</button>
+            <button id="clearBg" class="btn out">移除背景圖片</button>
+            <button id="resetBg" class="btn out">恢復玻璃背景</button>
+            <input id="bgFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <div id="bgStatus" class="sync" style="width:100%">目前使用玻璃態預設背景</div>
+            <div id="contrastStatus" class="contrast-status"></div>
+          </div>
         </div>
-      </div>
+      </details>
+
+      <details class="settings-section">
+        <summary>📖 中英文金句同步</summary>
+        <div class="setting-body">
+          <div id="verseSyncStatus" class="sync">尚未同步</div>
+          <button id="syncVerses" class="btn out" style="width:100%;margin-top:8px">立即同步金句</button>
+        </div>
+      </details>
+
+      <details class="settings-section">
+        <summary>🔔 每日通知時間 (系統通知)</summary>
+        <div class="setting-body">
+          <label style="display:block;margin-bottom:10px">📖 每日金句時間<input id="verseNotifyTime" class="field" type="time" value="08:00"></label>
+          <label style="display:block;margin-bottom:10px">💡 生活建議時間<input id="adviceNotifyTime" class="field" type="time" value="12:00"></label>
+          <label style="display:block;margin-bottom:10px">🔤 英文生字時間<input id="wordNotifyTime" class="field" type="time" value="20:00"></label>
+          <label style="display:block">📅 全日事項時間<input id="allDayTime" class="field" type="time" value="09:00"></label>
+          <div class="meta" style="margin-top:10px;color:#c0392b">注意：若在網頁瀏覽器開啟，此功能依賴瀏覽器定時；若已打包成 APK，將調用手機系統原生通知。</div>
+        </div>
+      </details>
+
+      <details class="settings-section">
+        <summary>🔤 GitHub ECDICT 英文生字</summary>
+        <div class="setting-body">
+          <div class="meta">每日從 GitHub ECDICT 精簡詞庫挑選一個詞條；若無法連線，自動使用內建每日生字（每日不同）。</div>
+          <div id="wordSyncStatus" class="sync">尚未同步英文生字</div>
+          <button id="syncWord" class="btn out" style="width:100%;margin-top:8px">立即同步英文生字</button>
+        </div>
+      </details>
+
+      <details class="settings-section">
+        <summary>📱 權限與測試</summary>
+        <div class="setting-body">
+          <button id="allowNotify" class="btn out">允許系統通知</button>
+          <button id="testNotify" class="btn out" style="margin-top:8px">測試系統通知</button>
+          <div id="notifyStatus" class="sync">尚未取得通知權限</div>
+        </div>
+      </details>
+
+      <details class="settings-section">
+        <summary>💾 JSON 備份</summary>
+        <div class="setting-body">
+          <textarea id="json" class="field"></textarea>
+          <div class="actions">
+            <button id="exportJson" class="btn">產生備份</button>
+            <button id="importJson" class="btn out">匯入還原</button>
+          </div>
+        </div>
+      </details>
     </section>
   </div>
 </main>
@@ -468,15 +442,21 @@ body.theme-dark .icon-btn.danger {
 </dialog>
 
 <div id="notice" class="notice"></div>
-<!-- Undo 提示條 -->
 <div id="undoToast" class="undo-toast">
   <span id="undoMsg">已刪除項目</span>
   <button id="undoBtn" type="button">
-    <svg viewBox="0 0 24 24">
-      <path d="M3 7v6h6"></path>
-      <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
-    </svg>
+    <svg viewBox="0 0 24 24"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
   </button>
+</div>
+
+<!-- 網頁版 Fallback 彈窗 -->
+<div id="appNotifyOverlay" class="app-notify-overlay">
+  <div class="app-notify-card">
+    <div id="appNotifyIcon" class="app-notify-icon">🔔</div>
+    <div id="appNotifyTitle" class="app-notify-title">通知標題</div>
+    <div id="appNotifyContent" class="app-notify-content">通知內容...</div>
+    <button class="app-notify-close" onclick="document.getElementById('appNotifyOverlay').classList.remove('show')">知道了</button>
+  </div>
 </div>
 
 <footer>Copyright © 2026 Elisha Li. All rights reserved.</footer>
@@ -494,6 +474,55 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>'
 const todayKey = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 const capFirst = text => { const s = String(text||'').trim(); return s ? s.charAt(0).toUpperCase()+s.slice(1) : ''; };
 
+/* ========= 通知核心（支援 Capacitor / Cordova 原生系統通知） ========= */
+async function triggerNativeNotification(title, body, id = new Date().getTime()) {
+  // 1. 嘗試使用 Capacitor Local Notifications
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) {
+    try {
+      await window.Capacitor.Plugins.LocalNotifications.schedule({
+        notifications: [{
+          title: title,
+          body: body,
+          id: id,
+          schedule: { at: new Date(Date.now() + 100) }, // 立即觸發
+          sound: null,
+          attachments: null,
+          actionTypeId: "",
+          extra: null
+        }]
+      });
+      return true;
+    } catch (e) { console.error('Capacitor Notify Error', e); }
+  }
+  
+  // 2. 嘗試使用 Cordova Local Notifications
+  if (window.cordova && window.cordova.plugins && window.cordova.plugins.notification) {
+    try {
+      window.cordova.plugins.notification.local.schedule({
+        title: title,
+        text: body,
+        foreground: true
+      });
+      return true;
+    } catch (e) { console.error('Cordova Notify Error', e); }
+  }
+
+  // 3. 網頁版 Web Notification
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try {
+      new Notification(title, { body: body });
+      return true;
+    } catch (e) {}
+  }
+
+  // 4. Fallback：顯示 App 內彈窗（確保不會漏掉通知）
+  $('appNotifyIcon').textContent = '🔔';
+  $('appNotifyTitle').textContent = title;
+  $('appNotifyContent').innerHTML = body.replace(/\n/g, '<br>');
+  $('appNotifyOverlay').classList.add('show');
+  return false;
+}
+
 /* ========= Undo 系統 ========= */
 let undoTimeout = null;
 function showUndo(message, undoCallback) {
@@ -505,7 +534,7 @@ function showUndo(message, undoCallback) {
   if (undoTimeout) clearTimeout(undoTimeout);
   undoTimeout = setTimeout(() => {
     toast.classList.remove('show');
-  }, 5000); // 5秒後消失
+  }, 5000);
 
   $('undoBtn').onclick = () => {
     undoCallback();
@@ -595,10 +624,7 @@ function renderBlockManager(){
       if (!confirming) {
         confirming = true;
         b.classList.add('confirm');
-        setTimeout(() => {
-          confirming = false;
-          b.classList.remove('confirm');
-        }, 2500);
+        setTimeout(() => { confirming = false; b.classList.remove('confirm'); }, 2500);
       } else {
         const i = +b.dataset.removeCustom;
         const deleted = customBlocks[i];
@@ -903,7 +929,6 @@ function renderMoodStats(){
   const list = $('moodHistoryList');
   const chart = $('moodChart');
   
-  // 收集所有 moods_ 開頭的 key
   const keys = [];
   for(let i=0; i<localStorage.length; i++){
     const k = localStorage.key(i);
@@ -914,10 +939,8 @@ function renderMoodStats(){
     }
   }
   
-  // 按日期倒序
   keys.sort((a,b) => b.localeCompare(a));
   
-  // 構造歷史記錄
   let historyHtml = '';
   keys.forEach(k => {
     const data = get('moods_'+k, []);
@@ -933,7 +956,6 @@ function renderMoodStats(){
   if(!historyHtml) historyHtml = '<div class="empty">尚未有情緒記錄</div>';
   list.innerHTML = historyHtml;
   
-  // 統計最近 30 天
   const now = new Date();
   const thirtyDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 30);
   const cutoff = thirtyDaysAgo.getFullYear() + '-' + String(thirtyDaysAgo.getMonth()+1).padStart(2,'0') + '-' + String(thirtyDaysAgo.getDate()).padStart(2,'0');
@@ -944,7 +966,7 @@ function renderMoodStats(){
   recentKeys.forEach(k => {
     const data = get('moods_'+k, []);
     if(!data) return;
-    const dailyMoods = new Set(data.map(x => x.i)); // 當天出現過的情緒索引
+    const dailyMoods = new Set(data.map(x => x.i));
     dailyMoods.forEach(i => { moodCounts[i]++; });
   });
   
@@ -1005,7 +1027,6 @@ function renderTasks(){
   document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{ const x = l[+b.dataset.minus]; setTaskProgress(x, x.current-1); });
   document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{ const x = l[+b.dataset.plus]; setTaskProgress(x, x.current+1); });
   
-  // 雙擊刪除任務
   document.querySelectorAll('[data-del-task]').forEach(b => {
     let confirming = false;
     b.onclick = (e) => {
@@ -1013,10 +1034,7 @@ function renderTasks(){
       if (!confirming) {
         confirming = true;
         b.classList.add('confirm');
-        setTimeout(() => {
-          confirming = false;
-          b.classList.remove('confirm');
-        }, 2500);
+        setTimeout(() => { confirming = false; b.classList.remove('confirm'); }, 2500);
       } else {
         const i = +b.dataset.delTask;
         const x = l[i];
@@ -1135,17 +1153,13 @@ function bindCards(){
     $('eventTime').disabled = e.allDay;
     page('calendar'); scrollTo(0,0);
   });
-  // 雙擊刪除事件
   document.querySelectorAll('[data-del]').forEach(b=>{
     let confirming = false;
     b.onclick = () => {
       if (!confirming) {
         confirming = true;
         b.classList.add('confirm');
-        setTimeout(() => {
-          confirming = false;
-          b.classList.remove('confirm');
-        }, 2500);
+        setTimeout(() => { confirming = false; b.classList.remove('confirm'); }, 2500);
       } else {
         const id = b.dataset.del;
         const index = events.findIndex(x=>x.id===id);
@@ -1217,30 +1231,45 @@ function renderNext(){
   bindCards();
 }
 
-/* ========= 通知 ========= */
-function showNotice(title,body){
-  $('notice').innerHTML = `<b>${esc(title)}</b><div style="margin-top:5px">${esc(body).replace(/\n/g,'<br>')}</div>`;
-  $('notice').classList.add('show');
-  setTimeout(()=>$('notice').classList.remove('show'), 9000);
-}
-function sendNotification(e,date,test=false){
-  const title = (test?'測試 · ':'') + e.title;
-  const body = (e.allDay?'全日事項':date+' '+e.time) + (e.content ? '\n'+e.content : '');
-  showNotice(title,body);
-  if('Notification' in window && Notification.permission === 'granted'){
-    try{ new Notification(title,{body, tag:'cal-'+e.id+'-'+date}); }catch{}
-  }
-}
+/* ========= 通知檢查（網頁端專用） ========= */
 function checkNotifications(){
-  const now = new Date(), key = todayKey(), hm = now.toTimeString().slice(0,5);
+  const now = new Date();
+  const key = todayKey();
+  const hm = now.toTimeString().slice(0,5);
+  
+  // 1. 檢查行事曆
   events.filter(e=>e.notify && !e.done && (e.date===key || (e.repeatDaily && e.date<=key))).forEach(e=>{
     const target = e.allDay ? (localStorage.allDayTime || '09:00') : e.time;
     const sent = 'calendarSent_'+e.id+'_'+key;
     if(hm === target && !localStorage.getItem(sent)){
       localStorage.setItem(sent,'1');
-      sendNotification(e,key);
+      triggerNativeNotification('📅 ' + e.title, (e.allDay?'全日事項':key+' '+e.time) + '\n' + (e.content||''), new Date().getTime());
     }
   });
+
+  // 2. 檢查每日金句
+  const vTime = localStorage.verseNotifyTime || '08:00';
+  if(hm === vTime && !localStorage.getItem('notified_verse_'+key)) {
+    localStorage.setItem('notified_verse_'+key, '1');
+    const v = verses[verseIndex % verses.length];
+    triggerNativeNotification('📖 每日經文', `${v[0]}\n\n${capFirst(v[1])}`, 1);
+  }
+
+  // 3. 檢查生活建議
+  const aTime = localStorage.adviceNotifyTime || '12:00';
+  if(hm === aTime && !localStorage.getItem('notified_advice_'+key)) {
+    localStorage.setItem('notified_advice_'+key, '1');
+    const a = advices[adviceIndex % advices.length];
+    triggerNativeNotification('💡 生活建議', a, 2);
+  }
+
+  // 4. 檢查英文生字
+  const wTime = localStorage.wordNotifyTime || '20:00';
+  if(hm === wTime && !localStorage.getItem('notified_word_'+key)) {
+    localStorage.setItem('notified_word_'+key, '1');
+    const w = currentWordEntry();
+    triggerNativeNotification('🔤 每日生字', `${w[0]} ${w[1]}\n\n${w[2]}\n${w[3]}`, 3);
+  }
 }
 
 /* ========= 首頁排序 / 拖拽 ========= */
@@ -1334,43 +1363,7 @@ function renderMirrors(){
   }
 }
 
-/* ========= 設定手風琴 ========= */
-function buildSettingsAccordions(){
-  const root = document.querySelector('#settings>.card');
-  if(!root || root.dataset.accordionBuilt) return;
-  root.dataset.accordionBuilt = '1';
-  const mainTitle = root.querySelector(':scope>h2');
-  const children = [...root.children].filter(x=>x!==mainTitle);
-  const groups = [];
-  children.forEach(el=>{
-    if(el.classList.contains('setting')) groups.push(el);
-    else if(el.tagName === 'H2' && el.textContent.includes('通知設定')){
-      const wrap = document.createElement('div');
-      wrap.className = 'setting';
-      let next = el.nextElementSibling;
-      el.remove();
-      while(next && !next.classList.contains('setting')){
-        const n = next.nextElementSibling;
-        wrap.appendChild(next); next = n;
-      }
-      groups.push(wrap);
-    }
-  });
-  groups.forEach(g=>{
-    const title = g.querySelector(':scope>b,:scope>h2')?.textContent.trim() || '設定項目';
-    const details = document.createElement('details');
-    const summary = document.createElement('summary');
-    const body = document.createElement('div');
-    details.className = 'settings-section';
-    summary.textContent = title;
-    body.className = 'setting-body';
-    [...g.childNodes].forEach(n=>{ if(n.nodeType===1 && (n.matches('b')||n.matches('h2'))) return; body.appendChild(n); });
-    details.append(summary, body);
-    g.replaceWith(details);
-  });
-}
-
-/* ========= 時鐘與倒數 ========= */
+/* ========= 時鐘與跨天重置 ========= */
 function clock(){
   const d = new Date(), e = new Date(d);
   e.setHours(24,0,0,0);
@@ -1397,8 +1390,15 @@ function clock(){
     if (document.querySelector('.page.on')?.id === 'moodPage') {
       renderMoodStats();
     }
+    for(let i=0; i<localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k.includes('notified_verse_') || k.includes('notified_advice_') || k.includes('notified_word_')){
+        if(!k.includes(day)) localStorage.removeItem(k);
+      }
+    }
   }
   
+  // 網頁端備用輪詢檢查
   checkNotifications();
 }
 
@@ -1413,7 +1413,6 @@ window.addEventListener('popstate', e=>{
   renderPage(n);
 });
 
-// 快速新增提醒
 $('quickAddEvent').onclick = () => { page('calendar'); setTimeout(()=>$('eventTitle').focus(), 150); };
 
 $('prevVerse').onclick = () => { verseIndex = (verseIndex-1+verses.length)%verses.length; showDaily(); };
@@ -1608,12 +1607,38 @@ $('resetBg').onclick = () => {
 $('syncVerses').onclick = syncVerses;
 $('syncWord').onclick = syncWord;
 
+$('verseNotifyTime').value = localStorage.verseNotifyTime || '08:00';
+$('verseNotifyTime').onchange = () => localStorage.verseNotifyTime = $('verseNotifyTime').value;
+
+$('adviceNotifyTime').value = localStorage.adviceNotifyTime || '12:00';
+$('adviceNotifyTime').onchange = () => localStorage.adviceNotifyTime = $('adviceNotifyTime').value;
+
+$('wordNotifyTime').value = localStorage.wordNotifyTime || '20:00';
+$('wordNotifyTime').onchange = () => localStorage.wordNotifyTime = $('wordNotifyTime').value;
+
 $('allDayTime').value = localStorage.allDayTime || '09:00';
 $('allDayTime').onchange = () => localStorage.allDayTime = $('allDayTime').value;
+
 $('allowNotify').onclick = async () => {
-  $('notifyStatus').textContent = !('Notification' in window) ? '此瀏覽器不支援系統通知。' : await Notification.requestPermission();
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) {
+    try {
+      let perm = await window.Capacitor.Plugins.LocalNotifications.requestPermissions();
+      $('notifyStatus').textContent = 'APK 系統通知權限：' + (perm.display === 'granted' ? '已允許' : '未允許');
+      return;
+    } catch(e) {}
+  }
+
+  if (!('Notification' in window)) {
+    $('notifyStatus').textContent = '此瀏覽器不支援 Web 原生通知。請依賴 APP 內彈窗。';
+    return;
+  }
+  const perm = await Notification.requestPermission();
+  $('notifyStatus').textContent = '系統通知權限：' + perm;
 };
-$('testNotify').onclick = () => sendNotification({id:'test', title:'行事曆提醒測試', content:'通知功能運作正常。', allDay:false, time:new Date().toTimeString().slice(0,5)}, todayKey(), true);
+
+$('testNotify').onclick = () => {
+  triggerNativeNotification('🔔 測試通知', '這是一個系統通知測試，若您正在 APK 中，應該會出現在手機頂部通知欄！', new Date().getTime());
+};
 
 $('exportJson').onclick = () => {
   const d = {};
@@ -1647,13 +1672,15 @@ $('saveAllSettings').onclick = () => {
   localStorage.language = $('language').value;
   const color = $('bgColor').value;
   if(!localStorage.getItem('savedBgImage')) localStorage.setItem('savedBgColor', color);
+  localStorage.verseNotifyTime = $('verseNotifyTime').value;
+  localStorage.adviceNotifyTime = $('adviceNotifyTime').value;
+  localStorage.wordNotifyTime = $('wordNotifyTime').value;
+  localStorage.allDayTime = $('allDayTime').value;
   applyBackground();
   flash('全部設定已儲存並套用');
 };
 
 /* ========= 初始化 ========= */
-buildSettingsAccordions();
-
 applyBackground();
 renderBlockManager();
 applyBlockVisibility();
